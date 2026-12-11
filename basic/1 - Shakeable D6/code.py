@@ -5,6 +5,7 @@ Whenever user shakes the Circuit Playground Express:
 """
 from adafruit_circuitplayground.express import cpx
 import random
+import time
 R = (255, 0, 0)
 O = (255, 80, 0)
 Y = (255, 200, 0)
@@ -15,4 +16,10 @@ V = (180, 0, 255)
 
 choices = [R,O,Y,G,B,I,V]
 while True:
-    if cpx.shake
+    if cpx.shake():
+        color = random.choice(choices)
+        count = random.randint(1, 6)
+        cpx.pixels.fill((0, 0, 0))
+        for i in range(count):
+            cpx.pixels[i] = color
+        time.sleep(0.2)

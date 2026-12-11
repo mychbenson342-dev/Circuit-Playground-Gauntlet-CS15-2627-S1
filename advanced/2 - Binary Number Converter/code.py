@@ -16,18 +16,27 @@ value = int("1011010010", 2)
 """
 
 from adafruit_circuitplayground.express import cpx
+import time
 
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+cpx.pixels.brightness = 0.2
+cpx.pixels.fill((0, 0, 0))
 
-while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+bits = ""
+i = 0
+
+while i < 10:
+    if cpx.button_a:
+        cpx.pixels[i] = (0, 0, 0)
+        bits = bits + "0"
+        i = i + 1
+        while cpx.button_a:
+            time.sleep(0.01)
+    if cpx.button_b and i < 10:
+        cpx.pixels[i] = (255, 255, 255)
+        bits = bits + "1"
+        i = i + 1
+        while cpx.button_b:
+            time.sleep(0.01)
+    time.sleep(0.01)
+
+print(int(bits, 2))

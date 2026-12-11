@@ -11,18 +11,32 @@ The Circuit Playground is continuously checking the values from the acceleromete
 """
 
 from adafruit_circuitplayground.express import cpx
+import time
 
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+cpx.pixels.brightness = 0.2
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+    x, y, z = cpx.acceleration
+
+    if x < -9.81:
+        x = -9.81
+    if x > 9.81:
+        x = 9.81
+    r = int((x + 9.81) / 19.62 * 255)
+
+    if y < -9.81:
+        y = -9.81
+    if y > 9.81:
+        y = 9.81
+    g = int((y + 9.81) / 19.62 * 255)
+
+    if z < -9.81:
+        z = -9.81
+    if z > 9.81:
+        z = 9.81
+    b = int((z + 9.81) / 19.62 * 255)
+
+    color = (r, g, b)
+    cpx.pixels.fill(color)
+    time.sleep(0.02)
+

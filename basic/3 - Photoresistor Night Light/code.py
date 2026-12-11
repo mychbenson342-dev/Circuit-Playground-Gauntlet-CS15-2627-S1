@@ -9,17 +9,12 @@ You may choose the threshold value so that the program works in an expected way.
 
 from adafruit_circuitplayground.express import cpx
 
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+threshold = 50
+color = (0, 255, 0)
+no_color = (0, 0, 0)
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+    if cpx.light < threshold:
+        cpx.pixels.fill(color)
+    elif cpx.light > threshold:
+        cpx.pixels.fill(no_color)
